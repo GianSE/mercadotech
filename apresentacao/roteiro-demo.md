@@ -1,6 +1,6 @@
 # Roteiro da demonstração ao vivo
 
-Entra no lugar da fala do slide 16 (Dashboard). Duração: 3 minutos. Com as falas novas, a apresentação inteira fica em torno de 15 minutos, com folga dentro dos 20.
+Entra no lugar da fala do slide 17 (Dashboard). Duração: 3 minutos. Com as falas novas, a apresentação inteira fica em torno de 17 minutos, com folga dentro dos 20.
 
 ## Antes da banca (15 minutos antes)
 
@@ -12,11 +12,11 @@ Entra no lugar da fala do slide 16 (Dashboard). Duração: 3 minutos. Com as fal
 - Feche as outras abas e as notificações (e-mail, WhatsApp, Telegram).
 - Deixe o zoom do navegador em 125%, para os números ficarem legíveis na chamada.
 - Na chamada, compartilhe a **tela inteira**, não só a janela, para passar dos slides ao navegador sem parar o compartilhamento.
-- Se a internet falhar, não insista: volte ao slide 16 e use a fala de reserva no fim deste roteiro.
+- Se a internet falhar, não insista: volte ao slide 17 e use a fala de reserva no fim deste roteiro.
 
 ## A demonstração
 
-**Transição (no slide 16):** "Agora, em vez de falar do painel, vou mostrar ele funcionando." Troque para o navegador.
+**Transição (no slide 17):** "Agora, em vez de falar do painel, vou mostrar ele funcionando." Troque para o navegador.
 
 **1. Visão geral (30 s), aba 1**
 - "Essa é a página inicial. Cada aba do painel responde uma das perguntas, e já abre mostrando a resposta. Aqui em cima estão os números principais, e esse gráfico mostra o mercado crescendo ano a ano."
@@ -36,10 +36,10 @@ Entra no lugar da fala do slide 16 (Dashboard). Duração: 3 minutos. Com as fal
 - "Por último, a previsão e a estimativa para este ano."
 - Fechamento: "E o site não guarda os dados: ele lê direto de onde a plataforma publica. Então, quando sai um mês novo do CAGED, o painel já mostra sozinho."
 
-Volte para os slides, no 17 (Síntese).
+Volte para os slides, no 18 (Síntese).
 
 ## Se algo der errado
 
 - **Gráfico demorando a carregar:** fale por cima ("está lendo direto do Hugging Face") e siga para a próxima aba. Não espere mais que uns 5 segundos.
-- **Site fora do ar ou internet caiu:** volte ao slide 16 e use a fala de reserva: "O painel tem uma aba para cada pergunta, e cada uma já abre com a resposta. Dá para filtrar por estado, ver a tabela de qualquer gráfico e baixar os dados. E o site não guarda os dados: ele lê direto do Hugging Face, então sempre mostra a versão mais nova. O endereço está no slide, e vocês podem abrir depois."
-- **Perguntaram algo no meio:** responda e retome da aba em que parou. Se faltar tempo, pule a aba Futuro, porque o slide 15 já mostrou esses números.
+- **Site fora do ar ou internet caiu:** volte ao slide 17 e use a fala de reserva: "O painel tem uma aba para cada pergunta, e cada uma já abre com a resposta. Dá para filtrar por estado, ver a tabela de qualquer gráfico e baixar os dados. E o site não guarda os dados: ele lê direto do Hugging Face, então sempre mostra a versão mais nova. O endereço está no slide, e vocês podem abrir depois."
+- **Perguntaram algo no meio:** responda e retome da aba em que parou. Se faltar tempo, pule a aba Futuro, porque o slide 16 já mostrou esses números.
