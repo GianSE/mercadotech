@@ -93,6 +93,8 @@ export function opcaoLinhas(
   // por letra), com teto: o que passar dele termina em reticências.
   const margem = o.rotuloFinal ? Math.min(170, Math.max(48, 6 * Math.max(...series.map((s) => s.nome.length)) + 12)) : 16;
   let cor = 0;
+  // Série anual (poucos pontos): uma bolinha por ano, para ler cada valor.
+  const poucos = x.length <= 30;
   return {
     ...base(t),
     legend: { show: false },
@@ -106,8 +108,9 @@ export function opcaoLinhas(
         type: "line",
         name: s.nome,
         data: s.dados,
-        showSymbol: false,
-        symbolSize: 8,
+        showSymbol: poucos,
+        symbol: "circle",
+        symbolSize: poucos ? 7 : 8,
         connectNulls: false,
         lineStyle: { width: s.cinza ? 1.5 : 2, color: c },
         itemStyle: { color: c, borderColor: t.fundo, borderWidth: 2 },
@@ -268,8 +271,22 @@ export function opcaoPrevisao(
   const largura = superior.map((s, i) => (s === null || inferior[i] === null ? null : s - inferior[i]!));
   return {
     ...base(t),
-    legend: { show: false },
-    grid: { left: 8, right: 16, top: 12, bottom: 8, containLabel: true },
+    // Legenda própria: sem ela, a linha cheia, a tracejada e a faixa não se explicam.
+    legend: {
+      show: true,
+      top: 0,
+      left: 8,
+      icon: "roundRect",
+      itemWidth: 18,
+      itemHeight: 4,
+      textStyle: { color: t.rotulo, fontSize: 12 },
+      data: [
+        { name: "Observado", itemStyle: { color: t.texto } },
+        { name: "Previsto", itemStyle: { color: t.series[0] }, lineStyle: { type: "dashed" } },
+        { name: "Faixa de 80%", icon: "rect", itemStyle: { color: t.series[0], opacity: 0.25 } },
+      ],
+    },
+    grid: { left: 8, right: 16, top: 36, bottom: 8, containLabel: true },
     tooltip: {
       ...(base(t).tooltip as object),
       trigger: "axis",

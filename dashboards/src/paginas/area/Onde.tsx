@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Busca, type OpcaoBusca } from "../../components/Busca";
 import { BarraFiltros, SeletorUF } from "../../components/Filtros";
 import { Grafico } from "../../components/Grafico";
+import { Indicador } from "../../components/Indicador";
 import { MapaOSM, type Municipio } from "../../components/MapaOSM";
 import { Painel } from "../../components/Painel";
 import { Titulo } from "../../components/Titulo";
@@ -14,7 +15,8 @@ import { useConsulta, type LinhaSQL } from "../../lib/db";
 import { NOMES_UF, UFS, useFiltro } from "../../lib/filtro";
 import { fmt } from "../../lib/formato";
 import { opcaoBarrasH, opcaoLinhas, type Formato } from "../../lib/graficos";
-import { useAnoRais } from "../../lib/rais";
+import { useTabela } from "../../lib/dados";
+import { estoqueAnual, useAnoRais } from "../../lib/rais";
 import { coluna, intervalo, literal, num, rotulos } from "../../lib/sql";
 import { useParametro } from "../../lib/url";
 
@@ -150,6 +152,8 @@ function ConteudoOnde({ area, anoRais }: { area: Area; anoRais: number }) {
 
   return (
     <div className="flex flex-col gap-6">
+      <DentroFora area={area} />
+
       <BarraFiltros>
         <div className="flex flex-col gap-1.5">
           <span className="text-xs font-medium text-muted-foreground">Ano</span>
@@ -307,6 +311,66 @@ function Setor({ area, ano }: { area: Area; ano: number }) {
       <Painel titulo={`Setores que mais empregam profissionais de ${area.sigla} · ${ano}`} nacional descricao="RAIS · atividade (CNAE) da empresa, só os vínculos de quem exerce ocupação de TI fora das empresas de TI" estado={dados} altura={440}
         tabela={(x) => ({ colunas: [{ chave: "nome", rotulo: "Setor" }, { chave: "valor", rotulo: "Vínculos", formato: fmt.inteiro }], linhas: x })}>
         {(x) => <Grafico rotulo={`Setores que mais empregam profissionais de ${area.nome} fora do setor`} altura={440} opcao={(tinta) => opcaoBarrasH(tinta, rotulos(x, "nome"), coluna(x, "valor"), { formato: fmt.compacto, larguraRotulo: 280 })} />}
+      </Painel>
+    </section>
+  );
+}
+
+// ------------------------------------------------------- dentro e fora
+/*
+ * A resposta da pergunta 2 pela lente da ocupação: quantos profissionais de
+ * TI trabalham dentro e fora das empresas de TI, e quanto cada grupo cresceu.
+ * Nacional (rais_estoque_anual não tem estado): não segue o filtro.
+ */
+const vezes = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+function DentroFora({ area }: { area: Area }) {
+  const anual = useTabela(area.repo, "rais_estoque_anual", estoqueAnual);
+  const e = anual.tipo === "pronto" && anual.dados.anos.length > 1 ? anual.dados : null;
+  const carregando = anual.tipo === "carregando";
+  const n = e ? e.anos.length - 1 : 0;
+  const parteFora = (i: number) => (e ? e.porLente.fora[i] / (e.porLente.fora[i] + e.porLente.dentro[i]) : 0);
+  const cresceu = (k: "dentro" | "fora") => (e ? e.porLente[k][n] / e.porLente[k][0] : 0);
+  const valor = (v: string) => (carregando ? undefined : e ? v : "—");
+  const resposta = e
+    ? `${fmt.parte(parteFora(n))} dos profissionais de ${area.sigla} trabalham fora de empresas de ${area.sigla} em ${e.anos[n]}, contra ${fmt.parte(parteFora(0))} em ${e.anos[0]}: a maioria está fora, mas o crescimento foi maior dentro.`
+    : undefined;
+  return (
+    <section className="flex flex-col gap-4">
+      <Titulo pergunta={`Os profissionais de ${area.sigla} trabalham em empresas de ${area.sigla}?`} resposta={resposta} />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Indicador titulo={`Fora das empresas de ${area.sigla}`} valor={valor(fmt.parte(parteFora(n)))} nota={e ? `dos profissionais de ${area.sigla} em ${e.anos[n]}; eram ${fmt.parte(parteFora(0))} em ${e.anos[0]}` : undefined} />
+        <Indicador titulo={`Crescimento dentro das empresas de ${area.sigla}`} valor={valor(`×${vezes.format(cresceu("dentro"))}`)} nota={e ? `profissionais de ${area.sigla}, ${e.anos[0]}–${e.anos[n]}` : undefined} />
+        <Indicador titulo={`Crescimento fora das empresas de ${area.sigla}`} valor={valor(`×${vezes.format(cresceu("fora"))}`)} nota={e ? `profissionais de ${area.sigla}, ${e.anos[0]}–${e.anos[n]}` : undefined} />
+      </div>
+      <Painel
+        titulo={`Profissionais de ${area.sigla} dentro e fora das empresas de ${area.sigla}`}
+        descricao={`RAIS · vínculos ativos em 31/12 de quem exerce ocupação de ${area.sigla} (CBO), pela atividade (CNAE) da empresa`}
+        estado={anual}
+        altura={300}
+        nacional
+        tabela={(d) => ({
+          colunas: [{ chave: "ano", rotulo: "Ano" }, { chave: "dentro", rotulo: `Em empresa de ${area.sigla}`, formato: fmt.inteiro }, { chave: "fora", rotulo: `Fora do setor de ${area.sigla}`, formato: fmt.inteiro }],
+          linhas: d.anos.map((ano, i) => ({ ano, dentro: d.porLente.dentro[i], fora: d.porLente.fora[i] })),
+        })}
+      >
+        {(d) => (
+          <Grafico
+            rotulo={`Profissionais de ${area.sigla} dentro e fora das empresas de ${area.sigla}`}
+            altura={300}
+            opcao={(t) =>
+              opcaoLinhas(
+                t,
+                d.anos.map(String),
+                [
+                  { nome: `Em empresa de ${area.sigla}`, dados: d.porLente.dentro },
+                  { nome: `Fora do setor de ${area.sigla}`, dados: d.porLente.fora },
+                ],
+                { zero: true, rotuloFinal: true, altura: 300 },
+              )
+            }
+          />
+        )}
       </Painel>
     </section>
   );
