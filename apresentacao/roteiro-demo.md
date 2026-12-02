@@ -1,6 +1,6 @@
 # Roteiro da demonstração ao vivo
 
-Acontece no slide 18 (Demonstração ao vivo), que lista as quatro telas antes de você ir ao site. Duração: 2 minutos e meio. A demo mostra o que os slides não mostram: o filtro por estado no link, a tabela e o CSV, entrar no estado e ver os municípios, e a hierarquia da CBO e da CNAE que define o recorte (fecha com o slide 6). A previsão já está no slide 16 e não volta aqui.
+Acontece no slide 18 (Demonstração ao vivo). Uns 2 minutos, num tom mais solto: navegar pelo site, usar alguns filtros e mostrar gráficos que apareceram nos slides e no TCC. A lista abaixo (a mesma da nota do slide 18) é só para consultar se der branco, não para ler.
 
 ## Antes da banca (15 minutos antes)
 
@@ -8,7 +8,8 @@ Acontece no slide 18 (Demonstração ao vivo), que lista as quatro telas antes d
   1. Visão geral: https://mercadotech.pages.dev/
   2. Crescimento: https://mercadotech.pages.dev/crescimento
   3. Onde: https://mercadotech.pages.dev/onde
-  4. Método: https://mercadotech.pages.dev/metodo
+  4. Equidade: https://mercadotech.pages.dev/equidade
+  5. Método: https://mercadotech.pages.dev/metodo
 - Teste uma vez com o Wi-Fi desligado, repetindo o caminho acima. Se alguma tela não abrir offline, religue o Wi-Fi e visite essa tela de novo.
 - Feche as outras abas e as notificações (e-mail, WhatsApp, Telegram).
 - Deixe o zoom do navegador em 125%, para os números ficarem legíveis na chamada.
@@ -20,30 +21,18 @@ Acontece no slide 18 (Demonstração ao vivo), que lista as quatro telas antes d
 
 ## A demonstração
 
-**Transição (no slide 18):** "E agora eu vou mostrar o painel funcionando, em quatro telas: a visão geral, o filtro por estado, o mapa, e a hierarquia daquele filtro de CBO e CNAE que eu mostrei." Alt+Tab para o navegador.
+**No slide 18:** "E agora eu vou mostrar o painel funcionando, rapidinho." Alt+Tab para o navegador e navegue à vontade:
 
-**1. Visão geral (20 s)**
-- "Essa é a página inicial. Cada cartão é a resposta de uma das cinco perguntas, e clicando nele eu vou direto para a aba da pergunta."
+- Visão geral: clicar num cartão
+- Filtrar um estado (o filtro fica no link), abrir Tabela e CSV
+- Mapa: entrar num estado e ver os municípios
+- Um gráfico que apareceu nos slides (a Equidade conversa com o slide 15)
+- Método: os anéis da CBO e da CNAE
 
-**2. Crescimento (50 s)**
-- "Aqui é a primeira pergunta, com o estoque da RAIS e as contratações do CAGED."
-- Abra o filtro de estado e escolha o **Paraná**: "Eu posso escolher um estado, e todos os números e gráficos são refeitos só para ele. E o filtro fica no próprio link, então se eu mandar esse endereço para alguém, a pessoa vê exatamente isso."
-- Clique em **Tabela** num gráfico e mostre o botão **CSV**: "E todo gráfico mostra a tabela com os números e deixa baixar os dados."
-- Limpe o filtro (volte para Brasil).
-
-**3. Onde (40 s)**
-- "Aqui é o mapa por estado."
-- Clique num estado (o Paraná de novo): "E dá para entrar em qualquer estado e ver os municípios. Cada bolha é um município, e clicando nela abre a ficha dele."
-
-**4. Método (40 s), última aba**
-- "E essa é a parte de que eu mais gosto. É aquele filtro que eu mostrei no começo: a hierarquia da CBO, do grande grupo até a ocupação, e o tamanho de cada pedaço é o número de vínculos."
-- Clique num anel para descer um nível. Troque para **Atividades (CNAE)**: "E aqui é a mesma coisa para as atividades das empresas. Então qualquer pessoa consegue ver exatamente o que eu contei como TI."
-- Fechamento: "E o site não guarda os dados: ele lê direto o que o pipeline publica. Então, quando sai um mês novo do CAGED, o painel já mostra sozinho."
-
-Alt+Tab de volta para o Impress, um clique no console e avance para o **19** (Considerações finais).
+Fique de olho no relógio: passou de 2 minutos, feche onde estiver. Alt+Tab de volta para o Impress, um clique no console e avance para o **19** (Considerações finais).
 
 ## Se algo der errado
 
 - **Gráfico demorando a carregar:** fale por cima ("está lendo direto do Hugging Face") e siga para a próxima aba. Não espere mais que uns 5 segundos.
-- **Site não abre:** fique no slide 18 e leia o trecho de reserva da nota: "O endereço está no slide, e vocês podem abrir depois. Na visão geral estão as cinco respostas. Em cada pergunta, dá para filtrar por estado, ver a tabela de qualquer gráfico e baixar os dados. Na aba Onde tem o mapa, com os estados e os municípios. E no Método dá para navegar pela hierarquia da CBO e da CNAE que define o recorte."
-- **Perguntaram algo no meio:** responda e retome da aba em que parou. Se faltar tempo, pule a ficha do município e a troca para CNAE; o Método fica, porque fecha com o slide 6.
+- **Site não abre:** fique no slide 18 e diga: "O endereço está no slide, e vocês podem abrir depois." Siga para o 19.
+- **Perguntaram algo no meio:** responda e siga navegando; se o tempo apertar, volte para os slides.
