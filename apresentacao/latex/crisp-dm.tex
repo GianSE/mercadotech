@@ -1,0 +1,43 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand*\familydefault{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, calc, decorations.pathreplacing, fit, backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+        every node/.style={font=\Large},
+        fase/.style={ellipse, draw=black!70, thick, fill=blue!8,
+                     minimum width=3.7cm, minimum height=1.35cm, align=center},
+        centro/.style={circle, draw=black!70, thick, fill=orange!20,
+                       minimum size=1.9cm, align=center, font=\Large\bfseries},
+        seta/.style={-{Stealth[length=2mm]}, thick, black!70},
+        bidir/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, black!70}
+    ]
+
+    % Posicoes em circulo (raio ~4cm)
+    \node[fase] (negocio)  at ( 90:4cm) {Entendimento \\ do Negócio};
+    \node[fase] (dados)    at ( 30:4cm) {Entendimento \\ dos Dados};
+    \node[fase] (prep)     at (-30:4cm) {Preparação \\ dos Dados};
+    \node[fase] (modelo)   at (-90:4cm) {Modelagem};
+    \node[fase] (avaliacao)at (210:4cm) {Avaliação};
+    \node[fase] (implant)  at (150:4cm) {Implantação};
+
+    % Centro
+    \node[centro] (dataset) at (0,0) {Dados};
+
+    % Setas entre fases (sentido horario)
+    \draw[bidir] (negocio)  -- (dados);
+    \draw[seta]  (dados)    -- (prep);
+    \draw[bidir] (prep)     -- (modelo);
+    \draw[seta]  (modelo)   -- (avaliacao);
+    \draw[seta]  (avaliacao)-- (implant);
+    \draw[seta]  (avaliacao) to[bend right=25] (negocio);
+
+    % Seta circular externa indicando iteracao (raio maior que o dos balões)
+    \draw[seta, dashed, black!50]
+        (110:6.3cm) arc[start angle=110, end angle=-245, radius=6.3cm];
+
+    \end{tikzpicture}
+\end{document}
